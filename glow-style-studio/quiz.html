@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Quiz | Glow Style Studio</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            Glow Style Studio
+
+        </div>
+
+        <ul class="nav-links">
+
+            <li><a href="index.html">Home</a></li>
+
+            <li><a href="bookings.html">Book Now</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<!-- ================= PAGE TITLE ================= -->
+
+<section class="about">
+
+    <h2>
+
+        Personalized Beauty Recommendation
+
+    </h2>
+
+    <p>
+
+        Answer a few questions and receive personalized hairstyle and skincare recommendations.
+
+    </p>
+
+</section>
+
+<!-- ================= HAIRSTYLE ================= -->
+
+<section>
+
+    <h2>
+
+        🤖 AI Hairstyle Recommendation
+
+    </h2>
+
+    <form id="hairForm">
+
+        <label>Face Shape</label>
+
+        <select id="faceShape">
+
+            <option value="">Select</option>
+
+            <option>Round</option>
+
+            <option>Oval</option>
+
+            <option>Square</option>
+
+            <option>Heart</option>
+
+            <option>Diamond</option>
+
+        </select>
+
+        <br><br>
+
+        <label>Hair Length</label>
+
+        <select id="hairLength">
+
+            <option value="">Select</option>
+
+            <option>Short</option>
+
+            <option>Medium</option>
+
+            <option>Long</option>
+
+        </select>
+
+        <br><br>
+
+        <label>Hair Type</label>
+
+        <select id="hairType">
+
+            <option value="">Select</option>
+
+            <option>Straight</option>
+
+            <option>Wavy</option>
+
+            <option>Curly</option>
+
+        </select>
+
+        <br><br>
+
+        <button type="button" onclick="recommendHair()">
+
+            Get Recommendation
+
+        </button>
+
+    </form>
+
+    <br>
+
+    <div id="hairResult"></div>
+
+</section>
+
+<!-- ================= SKIN ANALYSIS ================= -->
+
+<section>
+
+    <h2>
+
+        ✨ Skin Analysis Quiz
+
+    </h2>
+
+    <form id="skinForm">
+
+        <label>Skin Type</label>
+
+        <select id="skinType">
+
+            <option value="">Select</option>
+
+            <option>Oily</option>
+
+            <option>Dry</option>
+
+            <option>Combination</option>
+
+            <option>Normal</option>
+
+        </select>
+
+        <br><br>
+
+        <label>Do you have acne?</label>
+
+        <br>
+
+        <input type="radio" name="acne" value="Yes"> Yes
+
+        <input type="radio" name="acne" value="No"> No
+
+        <br><br>
+
+        <label>Is your skin sensitive?</label>
+
+        <br>
+
+        <input type="radio" name="sensitive" value="Yes"> Yes
+
+        <input type="radio" name="sensitive" value="No"> No
+
+        <br><br>
+
+        <button type="button" onclick="analyzeSkin()">
+
+            Analyze Skin
+
+        </button>
+
+    </form>
+
+    <br>
+
+    <div id="skinResult"></div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+
+        © 2026 Glow Style Studio
+
+    </p>
+
+</footer>
+
+<script src="assets/js/recommendations.js"></script>
+
+</body>
+</html>

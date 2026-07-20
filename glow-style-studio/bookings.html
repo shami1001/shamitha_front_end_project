@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Glow & Style Studio</title>
+    <!-- Link to your CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .container { max-width: 800px; margin: 40px auto; padding: 20px; }
+        .form-section, .list-section { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        input, select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+        button { width: 100%; padding: 12px; background-color: #ff6b81; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border: 1px solid #eee; text-align: left; }
+        th { background-color: #f8f8f8; }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+    <a href="index.html">Home</a>
+    <a href="bookings.html">My Bookings</a>
+    <a href="quiz.html">AI Advisor</a>
+    <!-- This span will be updated by JS -->
+    <span id="auth-nav-link"></span>
+</nav>
+
+    <div class="container">
+        <h1>Appointment Management</h1>
+
+        <!-- Booking Form -->
+        <div class="form-section">
+            <h3>Book a New Service</h3>
+            <form id="bookingForm" onsubmit="saveBooking(event)">
+                <label>Select Service:</label>
+                <select id="service" required>
+                    <option value="Haircut">Professional Haircut</option>
+                    <option value="Skincare">Skin Rejuvenation</option>
+                    <option value="Makeup">Bridal/Event Makeup</option>
+                </select>
+                
+                <label>Date:</label>
+                <input type="date" id="date" required>
+                
+                <label>Time:</label>
+                <input type="time" id="time" required>
+                
+                <button type="submit">Confirm Booking</button>
+            </form>
+        </div>
+
+        <!-- Bookings Display -->
+        <div class="list-section">
+            <h3>Your Upcoming Appointments</h3>
+            <div id="bookingsList">
+                <p>Loading your appointments...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link your unified JS file -->
+    <script src="assets/js/app.js"></script>
+    <script>
+        // Check if user is logged in immediately
+        checkAuth();
+        
+        // Display appointments when page loads
+        document.addEventListener('DOMContentLoaded', displayBookings);
+    </script>
+</body>
+</html>

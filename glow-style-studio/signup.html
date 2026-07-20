@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Glow & Style Studio</title>
+    <!-- Link to your main stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .auth-container {
+            max-width: 400px;
+            margin: 80px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        h2 { text-align: center; color: #333; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #ff6b81; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        button:hover { background-color: #ff4757; }
+        .footer-link { text-align: center; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    
+
+
+    <div class="auth-container">
+        <h2>Create Account</h2>
+        <form id="signupForm" onsubmit="handleSignUp(event)">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="password" id="password" placeholder="Create Password" required>
+            <button type="submit">Sign Up</button>
+        </form>
+        <p class="footer-link">
+            Already have an account? <a href="login.html">Login here</a>
+        </p>
+    </div>
+
+    <!-- Link the logic file -->
+    <script src="assets/js/auth.js"></script>
+    <script>
+        function handleSignup(event) {
+    event.preventDefault();
+    
+    // 1. Get values (Make sure your IDs match your HTML input IDs)
+    const newUser = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value
+        // password: document.getElementById('password').value // You don't need to show password to admin
+    };
+
+    // 2. Get existing array or create new one
+    let users = JSON.parse(localStorage.getItem('allUsers') || '[]');
+    
+    // 3. Add new user
+    users.push(newUser);
+    
+    // 4. Save back to LocalStorage
+    localStorage.setItem('allUsers', JSON.stringify(users));
+    
+    alert("User registered!");
+    window.location.href = "login.html";
+}
+    </script>
+    
+</body>
+
+</html>
